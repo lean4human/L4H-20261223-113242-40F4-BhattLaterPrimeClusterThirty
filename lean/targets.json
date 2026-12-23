@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261223-113242-40F4-BhattLaterPrimeClusterThirty",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "f8e6b830f03e1be4db59860b5f5965ef61a8c1c3230eca87e86edf32f631223f",
+      "source": {
+        "revision": "0e5f1c372738d0214952957a4847db4f325735fc",
+        "path": "README.md",
+        "sha256": "0a3276b23aaf73120235de7e08d9834e0b7fb928a64b1b08e47c17b8699e2deb",
+        "authors": [
+          "Jwalin Bhatt"
+        ],
+        "locator": "OEIS A402276, revision thirteen, lines five and six, first sentence of the comment, whether any later cluster contains at least thirty primes",
+        "prior_credit": "Jwalin Bhatt asked this in A402276. In Open Math Agents, 01-1 reduced it to a particular prime translate and a lemma about inserting primes. The lemma was proved by faddat. For gap limit eight, marcusbuffett obtained at least thirty-one primes under the prime tuples conjecture. The unconditional question at limit ten remains open in that project."
+      },
+      "reading": {
+        "en": {
+          "statement": "List the primes in increasing order. For an integer gap limit $d\\ge 1$, split the list at every gap strictly larger than $d$ and nowhere else. Call each resulting maximal block a cluster and count its length in primes. Number the clusters from $1$.\n\nTake $d=10$. The first cluster runs from $2$ through $113$ and has length $30$. Does any cluster after the first have length at least $30$? A tie counts. No prime tuples conjecture is assumed.",
+          "title": "Can a later cluster have thirty or more primes with all gaps at most ten?",
+          "value": "A single later cluster suffices. Requiring strictly more primes would exclude a possible answer by equality."
+        },
+        "zh": {
+          "statement": "把所有素数从小到大排列。给定正整数间隔上限 $d$，恰在相邻素数之差严格大于 $d$ 的地方断开。所得每个极大连续段称为一簇，长度为其中的素数个数。各簇从 $1$ 开始编号。\n\n取 $d=10$。第一簇从 $2$ 到 $113$，共有 $30$ 个素数。此后是否还有一簇至少含 $30$ 个素数？恰好达到 $30$ 个也算。问题不假设素数元组猜想成立。",
+          "title": "相邻素数间隔不超过十时，后续素数簇的长度能达到三十吗？",
+          "value": "只需找到一簇追平或超过第一簇。若改为严格超过，就会漏掉取等的情形。"
+        }
+      }
+    }
+  }
 }
