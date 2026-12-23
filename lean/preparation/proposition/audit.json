@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Indices zero and one give two and three.",
+      "clause": "primes",
+      "conclusion": "Nat.nth selects the ith natural prime in increasing order. This matches the part of the source concerned with the existence of a later gap-ten cluster containing at least thirty primes.",
+      "definitions": "Nat.nth selects the ith natural prime in increasing order.",
+      "dependencies": "Nat.nth selects the ith natural prime in increasing order. The review compared the submitted expression with the fixed OEIS text and the index computations.",
+      "hypotheses": "The clause operates with all natural start indices and positive lengths, with no finite index cutoff. An index i ranges over natural numbers in an increasing enumeration.",
+      "nonvacuity": "Indices zero and one give two and three. The test uses actual consecutive primes or actual encoded rows.",
+      "quantifiers": "An index i ranges over natural numbers in an increasing enumeration.",
+      "scope_and_credit": "This is a clause of the target for the existence of a later gap-ten cluster containing at least thirty primes. It follows the formulation at OEIS A402276 line 6, first sentence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton uses length one and is allowed.",
+      "clause": "nonempty",
+      "conclusion": "Positive length prevents an empty block with a spurious last index. This matches the part of the source concerned with the existence of a later gap-ten cluster containing at least thirty primes.",
+      "definitions": "Positive length prevents an empty block with a spurious last index.",
+      "dependencies": "Positive length prevents an empty block with a spurious last index. The review compared the submitted expression with the fixed OEIS text and the index computations.",
+      "hypotheses": "The clause operates with all natural start indices and positive lengths, with no finite index cutoff. The length n is a natural number with n strictly positive.",
+      "nonvacuity": "A singleton uses length one and is allowed. The test uses actual consecutive primes or actual encoded rows.",
+      "quantifiers": "The length n is a natural number with n strictly positive.",
+      "scope_and_credit": "This is a clause of the target for the existence of a later gap-ten cluster containing at least thirty primes. It follows the formulation at OEIS A402276 line 6, first sentence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero the first disjunct admits the block without a predecessor.",
+      "clause": "left",
+      "conclusion": "For a positive start, the predecessor gap must strictly exceed the limit. This matches the part of the source concerned with the existence of a later gap-ten cluster containing at least thirty primes.",
+      "definitions": "For a positive start, the predecessor gap must strictly exceed the limit.",
+      "dependencies": "For a positive start, the predecessor gap must strictly exceed the limit. The review compared the submitted expression with the fixed OEIS text and the index computations.",
+      "hypotheses": "The clause operates with all natural start indices and positive lengths, with no finite index cutoff. The check concerns the candidate starting index for every possible block.",
+      "nonvacuity": "At index zero the first disjunct admits the block without a predecessor. The test uses actual consecutive primes or actual encoded rows.",
+      "quantifiers": "The check concerns the candidate starting index for every possible block.",
+      "scope_and_credit": "This is a clause of the target for the existence of a later gap-ten cluster containing at least thirty primes. It follows the formulation at OEIS A402276 line 6, first sentence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n equal to one the offset range is empty. An equal gap is accepted.",
+      "clause": "gaps",
+      "conclusion": "Each next prime is bounded by the preceding one plus the selected gap limit. This matches the part of the source concerned with the existence of a later gap-ten cluster containing at least thirty primes.",
+      "definitions": "Each next prime is bounded by the preceding one plus the selected gap limit.",
+      "dependencies": "Each next prime is bounded by the preceding one plus the selected gap limit. The review compared the submitted expression with the fixed OEIS text and the index computations.",
+      "hypotheses": "The clause operates with all natural start indices and positive lengths, with no finite index cutoff. The universal offset j ranges over the n minus one internal adjacent pairs.",
+      "nonvacuity": "For n equal to one the offset range is empty. An equal gap is accepted. The test uses actual consecutive primes or actual encoded rows.",
+      "quantifiers": "The universal offset j ranges over the n minus one internal adjacent pairs.",
+      "scope_and_credit": "This is a clause of the target for the existence of a later gap-ten cluster containing at least thirty primes. It follows the formulation at OEIS A402276 line 6, first sentence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the first gap-ten block, the final internal prime is 113 and the next is 127.",
+      "clause": "right",
+      "conclusion": "The block ends exactly when the following gap strictly exceeds the limit. This matches the part of the source concerned with the existence of a later gap-ten cluster containing at least thirty primes.",
+      "definitions": "The block ends exactly when the following gap strictly exceeds the limit.",
+      "dependencies": "The block ends exactly when the following gap strictly exceeds the limit. The review compared the submitted expression with the fixed OEIS text and the index computations.",
+      "hypotheses": "The clause operates with all natural start indices and positive lengths, with no finite index cutoff. The final gap is tested at the last index and the next natural index.",
+      "nonvacuity": "For the first gap-ten block, the final internal prime is 113 and the next is 127. The test uses actual consecutive primes or actual encoded rows.",
+      "quantifiers": "The final gap is tested at the last index and the next natural index.",
+      "scope_and_credit": "This is a clause of the target for the existence of a later gap-ten cluster containing at least thirty primes. It follows the formulation at OEIS A402276 line 6, first sentence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The second cluster begins at index thirty but has only sixteen members.",
+      "clause": "some",
+      "conclusion": "One qualifying cluster resolves the existence claim without an infinitude condition. This matches the part of the source concerned with the existence of a later gap-ten cluster containing at least thirty primes.",
+      "definitions": "One qualifying cluster resolves the existence claim without an infinitude condition.",
+      "dependencies": "One qualifying cluster resolves the existence claim without an infinitude condition. The review compared the submitted expression with the fixed OEIS text and the index computations.",
+      "hypotheses": "The clause operates with all natural start indices and positive lengths, with no finite index cutoff. The two existential witnesses are the starting index and length of one cluster.",
+      "nonvacuity": "The second cluster begins at index thirty but has only sixteen members. The test uses actual consecutive primes or actual encoded rows.",
+      "quantifiers": "The two existential witnesses are the starting index and length of one cluster.",
+      "scope_and_credit": "This is a clause of the target for the existence of a later gap-ten cluster containing at least thirty primes. It follows the formulation at OEIS A402276 line 6, first sentence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index one fails the left boundary because the gap from two to three is one.",
+      "clause": "later",
+      "conclusion": "A strictly positive start together with the left boundary excludes the first block. This matches the part of the source concerned with the existence of a later gap-ten cluster containing at least thirty primes.",
+      "definitions": "A strictly positive start together with the left boundary excludes the first block.",
+      "dependencies": "A strictly positive start together with the left boundary excludes the first block. The review compared the submitted expression with the fixed OEIS text and the index computations.",
+      "hypotheses": "The clause operates with all natural start indices and positive lengths, with no finite index cutoff. The condition applies to the single existential starting index.",
+      "nonvacuity": "Index one fails the left boundary because the gap from two to three is one. The test uses actual consecutive primes or actual encoded rows.",
+      "quantifiers": "The condition applies to the single existential starting index.",
+      "scope_and_credit": "This is a clause of the target for the existence of a later gap-ten cluster containing at least thirty primes. It follows the formulation at OEIS A402276 line 6, first sentence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cut from 113 to 127 persists because the gap is fourteen.",
+      "clause": "ten",
+      "conclusion": "A maximal block at limit ten requires both strict outer cuts and bounded inner gaps. This matches the part of the source concerned with the existence of a later gap-ten cluster containing at least thirty primes.",
+      "definitions": "A maximal block at limit ten requires both strict outer cuts and bounded inner gaps.",
+      "dependencies": "A maximal block at limit ten requires both strict outer cuts and bounded inner gaps. The review compared the submitted expression with the fixed OEIS text and the index computations.",
+      "hypotheses": "The clause operates with all natural start indices and positive lengths, with no finite index cutoff. The selected block is tested at the fixed gap limit of ten.",
+      "nonvacuity": "The cut from 113 to 127 persists because the gap is fourteen. The test uses actual consecutive primes or actual encoded rows.",
+      "quantifiers": "The selected block is tested at the fixed gap limit of ten.",
+      "scope_and_credit": "This is a clause of the target for the existence of a later gap-ten cluster containing at least thirty primes. It follows the formulation at OEIS A402276 line 6, first sentence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length twenty-nine fails, even if all internal and external gap checks pass.",
+      "clause": "thirty",
+      "conclusion": "Length thirty is sufficient, and length thirty-one is also sufficient. This matches the part of the source concerned with the existence of a later gap-ten cluster containing at least thirty primes.",
+      "definitions": "Length thirty is sufficient, and length thirty-one is also sufficient.",
+      "dependencies": "Length thirty is sufficient, and length thirty-one is also sufficient. The review compared the submitted expression with the fixed OEIS text and the index computations.",
+      "hypotheses": "The clause operates with all natural start indices and positive lengths, with no finite index cutoff. The requested length threshold applies inclusively to the witness.",
+      "nonvacuity": "Length twenty-nine fails, even if all internal and external gap checks pass. The test uses actual consecutive primes or actual encoded rows.",
+      "quantifiers": "The requested length threshold applies inclusively to the witness.",
+      "scope_and_credit": "This is a clause of the target for the existence of a later gap-ten cluster containing at least thirty primes. It follows the formulation at OEIS A402276 line 6, first sentence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6f76c0dfe227fcb5348381bee2fef3bb8d8048a171fdd4f586cdb848d3cbe46e",
+  "repository": "lean4human/L4H-20261223-113242-40F4-BhattLaterPrimeClusterThirty",
+  "reviewer_operation": "site-review-M4LGpgjASZc26_yPYZZNgDazZZtIpX_2QmoAE61gHoc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the existence of a later gap-ten cluster containing at least thirty primes against OEIS A402276 line 6, first sentence. The submitted clauses follow the natural prime enumeration and retain the source quantifiers and both boundary cuts. The fixed text asks for at least thirty after the initial cluster. The inclusive inequality includes length thirty and the strict left boundary prevents choosing a suffix of the first cluster. The submitted target is unrestricted. The pinned reduction needs a prime translate in addition to the proved insertion lemma. The independent table replay found a largest later count of twenty-five among the first 10000 clusters. https://github.com/lefttosolve2/open-math-agents/blob/f4c164983cb407eadd88c02149bb352a02ecb19d/reductions/oeis-a402276.R1.lean#L5-L42",
+  "source_digest": "0a3276b23aaf73120235de7e08d9834e0b7fb928a64b1b08e47c17b8699e2deb",
+  "target_id": "proposition"
+}
