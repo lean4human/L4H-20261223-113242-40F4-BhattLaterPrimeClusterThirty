@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "primes",
+      "id": "primes",
+      "lean_fragment": "Nat.nth Nat.Prime i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "cluster",
+      "id": "nonempty",
+      "lean_fragment": "0 < n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "maximal cluster",
+      "id": "left",
+      "lean_fragment": "i = 0 ∨ bhattPrime (i - 1) + d < bhattPrime i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "consecutive gaps at most",
+      "id": "gaps",
+      "lean_fragment": "∀ j : ℕ, j + 1 < n → bhattPrime (i + j + 1) ≤ bhattPrime (i + j) + d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "maximal cluster",
+      "id": "right",
+      "lean_fragment": "bhattPrime (i + n - 1) + d < bhattPrime (i + n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Whether a later cluster",
+      "id": "some",
+      "lean_fragment": "∃ i n : ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "later cluster",
+      "id": "later",
+      "lean_fragment": "0 < i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "at most 10",
+      "id": "ten",
+      "lean_fragment": "bhattCluster 10 i n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "at least 30 primes",
+      "id": "thirty",
+      "lean_fragment": "30 ≤ n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0e5f1c372738d0214952957a4847db4f325735fc",
+  "reading": {
+    "en": {
+      "contribution": "A single later cluster suffices. Requiring strictly more primes would exclude a possible answer by equality.",
+      "credit": "Jwalin Bhatt asked this in A402276. In Open Math Agents, 01-1 reduced it to a particular prime translate and a lemma about inserting primes. The lemma was proved by faddat. For gap limit eight, marcusbuffett obtained at least thirty-one primes under the prime tuples conjecture. The unconditional question at limit ten remains open in that project.",
+      "motivation": "The first cluster contains thirty primes. The next nine thousand nine hundred and ninety-nine clusters in the table all have fewer. Can the first length recur or be exceeded?",
+      "statement": "List the primes in increasing order. For an integer gap limit $d\\ge 1$, split the list at every gap strictly larger than $d$ and nowhere else. Call each resulting maximal block a cluster and count its length in primes. Number the clusters from $1$.\n\nTake $d=10$. The first cluster runs from $2$ through $113$ and has length $30$. Does any cluster after the first have length at least $30$? A tie counts. No prime tuples conjecture is assumed.",
+      "title": "Can a later cluster have thirty or more primes with all gaps at most ten?"
+    },
+    "zh": {
+      "contribution": "只需找到一簇追平或超过第一簇。若改为严格超过，就会漏掉取等的情形。",
+      "credit": "Jwalin Bhatt 在 A402276 提出此问。Open Math Agents 的 01-1 将其归约为一组给定位移同时产生素数的问题及一条有关补入素数的引理。faddat 证明了该引理。间隔上限为八时，marcusbuffett 在素数元组猜想成立的假设下得到了后续某簇至少含三十一个素数的结论。该项目中上限为十的无条件问题仍然开放。",
+      "motivation": "第一簇含三十个素数，表中此后九千九百九十九簇的长度都更小。往后还能追平或超过第一簇吗？",
+      "statement": "把所有素数从小到大排列。给定正整数间隔上限 $d$，恰在相邻素数之差严格大于 $d$ 的地方断开。所得每个极大连续段称为一簇，长度为其中的素数个数。各簇从 $1$ 开始编号。\n\n取 $d=10$。第一簇从 $2$ 到 $113$，共有 $30$ 个素数。此后是否还有一簇至少含 $30$ 个素数？恰好达到 $30$ 个也算。问题不假设素数元组猜想成立。",
+      "title": "相邻素数间隔不超过十时，后续素数簇的长度能达到三十吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261223-113242-40F4-BhattLaterPrimeClusterThirty",
+  "review_scope": {
+    "boundary_cases": "A positive starting index excludes the first cluster because the left boundary forbids starting inside a cluster. The length comparison is inclusive. There is no upper search cutoff.",
+    "correspondence": {
+      "conclusion": "Some noninitial maximal cluster contains at least thirty primes.",
+      "correspondence": "The prime index starts at zero. A positive length n gives n minus one internal gaps. The left condition allows the initial index or a preceding gap above the limit. The right condition requires the following gap above the limit. Both conditions are needed for a maximal block. Singletons have no internal gaps. A positive starting index excludes the first cluster because the left boundary forbids starting inside a cluster. The length comparison is inclusive. There is no upper search cutoff.",
+      "definitions": "Use all positive primes in increasing order. A gap equal to the limit is allowed. A cluster includes both endpoints and cannot be extended on either side. The first cluster starts at two.",
+      "hypotheses": "The full sequence of rational primes with gap limit ten. There are no additional hypotheses.",
+      "reviewer": "site-review-M4LGpgjASZc26_yPYZZNgDazZZtIpX_2QmoAE61gHoc",
+      "scope": "A positive starting index excludes the first cluster because the left boundary forbids starting inside a cluster. The length comparison is inclusive. There is no upper search cutoff.",
+      "source_statement": "List the primes in increasing order. For an integer gap limit $d\\ge 1$, split the list at every gap strictly larger than $d$ and nowhere else. Call each resulting maximal block a cluster and count its length in primes. Number the clusters from $1$.\n\nTake $d=10$. The first cluster runs from $2$ through $113$ and has length $30$. Does any cluster after the first have length at least $30$? A tie counts. No prime tuples conjecture is assumed."
+    },
+    "dependencies": "Natural numbers, the increasing enumeration of primes, consecutive gaps, finite sums and list indices.",
+    "domains": "Use all positive primes in increasing order. A gap equal to the limit is allowed. A cluster includes both endpoints and cannot be extended on either side. The first cluster starts at two.",
+    "nonvacuity": "The first later cluster starts at 127 and ends at 199. It has sixteen primes, so the question asks for more than this example supplies.",
+    "preparer": "site-publication-0e5f1c372738d0214952957a4847db4f325735fc",
+    "reviewer": "site-review-M4LGpgjASZc26_yPYZZNgDazZZtIpX_2QmoAE61gHoc",
+    "source_sha256": "0a3276b23aaf73120235de7e08d9834e0b7fb928a64b1b08e47c17b8699e2deb",
+    "target_digest": "f8e6b830f03e1be4db59860b5f5965ef61a8c1c3230eca87e86edf32f631223f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jwalin Bhatt"
+    ],
+    "locator": "OEIS A402276, revision thirteen, lines five and six, first sentence of the comment, whether any later cluster contains at least thirty primes",
+    "path": "README.md",
+    "prior_credit": "Jwalin Bhatt asked this in A402276. In Open Math Agents, 01-1 reduced it to a particular prime translate and a lemma about inserting primes. The lemma was proved by faddat. For gap limit eight, marcusbuffett obtained at least thirty-one primes under the prime tuples conjecture. The unconditional question at limit ten remains open in that project.",
+    "revision": "0e5f1c372738d0214952957a4847db4f325735fc",
+    "sha256": "0a3276b23aaf73120235de7e08d9834e0b7fb928a64b1b08e47c17b8699e2deb"
+  },
+  "source_digest": "0a3276b23aaf73120235de7e08d9834e0b7fb928a64b1b08e47c17b8699e2deb",
+  "sources": {
+    "README.md": {
+      "sha256": "0a3276b23aaf73120235de7e08d9834e0b7fb928a64b1b08e47c17b8699e2deb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Defs\nimport Mathlib.Data.Nat.Nth\n\nnoncomputable def bhattPrime (i : ℕ) : ℕ := Nat.nth Nat.Prime i\n\ndef bhattCluster (d i n : ℕ) : Prop :=\n  0 < n ∧\n  (i = 0 ∨ bhattPrime (i - 1) + d < bhattPrime i) ∧\n  (∀ j : ℕ, j + 1 < n → bhattPrime (i + j + 1) ≤ bhattPrime (i + j) + d) ∧\n  bhattPrime (i + n - 1) + d < bhattPrime (i + n)\n\ndef wishpool_target_prop : Prop :=\n  ∃ i n : ℕ, 0 < i ∧ bhattCluster 10 i n ∧ 30 ≤ n\n",
+    "state": "preparing",
+    "target_digest": "f8e6b830f03e1be4db59860b5f5965ef61a8c1c3230eca87e86edf32f631223f"
+  },
+  "target_id": "proposition"
+}
